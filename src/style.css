@@ -27,3 +27,275 @@
 .answer-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#f7f4fc;flex-shrink:0}
 .result-symbol{background:color-mix(in srgb,var(--accent,#6b47b8),white 86%)!important;border:1px solid color-mix(in srgb,var(--accent,#6b47b8),white 64%);display:inline-flex;align-items:center;justify-content:center;width:58px!important;height:58px!important;border-radius:16px!important}
 @media(max-width:760px){.art-emblem{width:86px;height:86px;border-radius:22px}.art-emblem svg{width:76px;height:76px}.card-art .art-num{top:8px;right:8px;font-size:10px;padding:2px 6px}[dir="rtl"] .card-art .art-num{right:auto;left:8px}.detail-symbol{width:128px;height:128px;border-radius:28px}.detail-symbol svg{width:104px;height:104px}}
+
+/* =========================================================
+   Interactive Planetary Orbit around Official Logo + Calm Music
+   ========================================================= */
+.orbit-stage{
+  --inner-r:136px;
+  --outer-r:204px;
+  --planet-sz:58px;
+  --sun-sz:152px;
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  min-height:470px!important;
+  padding:8px 0;
+}
+
+.solar-system{
+  position:relative;
+  width:calc(var(--outer-r) * 2 + var(--planet-sz) + 28px);
+  height:calc(var(--outer-r) * 2 + var(--planet-sz) + 28px);
+  max-width:100%;
+  display:grid;
+  place-items:center;
+}
+
+/* Soft breathing halo behind the center logo */
+.solar-halo{
+  width:calc(var(--sun-sz) + 74px)!important;
+  height:calc(var(--sun-sz) + 74px)!important;
+  background:radial-gradient(circle,#fff 0%,rgba(255,233,225,.82) 52%,rgba(232,221,250,.55) 78%,transparent 100%)!important;
+  box-shadow:0 0 60px rgba(255,115,84,.16),0 0 90px rgba(45,23,102,.10)!important;
+  animation:jm-breathe 7s ease-in-out infinite;
+  z-index:1;
+}
+
+/* Subtle twinkling constellation dots */
+.celestial-dust{position:absolute;inset:0;pointer-events:none;z-index:0}
+.celestial-dust .star{position:absolute;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#ff7354,#20104a);opacity:.38;animation:jm-twinkle 4.5s ease-in-out infinite}
+.star.s1{top:8%;left:18%;width:7px;height:7px;animation-delay:0s}
+.star.s2{top:14%;right:14%;width:5px;height:5px;background:#ff7354;animation-delay:1.1s}
+.star.s3{bottom:16%;left:12%;width:5px;height:5px;background:#20104a;animation-delay:2.2s}
+.star.s4{bottom:10%;right:20%;width:8px;height:8px;animation-delay:1.6s}
+.star.s5{top:46%;left:3%;width:4px;height:4px;background:#ff7354;animation-delay:.7s}
+.star.s6{top:52%;right:4%;width:5px;height:5px;background:#7857bd;animation-delay:2.8s}
+
+/* Center official logo ("The Sun") */
+.logo-sun{
+  position:relative;
+  z-index:6;
+  width:var(--sun-sz);
+  height:var(--sun-sz);
+  border-radius:36px;
+  background:rgba(255,255,255,.94);
+  border:2px solid rgba(255,255,255,.98);
+  box-shadow:0 18px 46px rgba(32,16,74,.14),0 0 0 8px rgba(255,255,255,.45);
+  display:grid;
+  place-items:center;
+  padding:14px;
+  animation:jm-sun-float 6.5s ease-in-out infinite;
+}
+.solar-logo{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:20px;
+}
+
+/* Orbital pathway rings */
+.orbit-ring{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+.orbit-ring-halo{
+  width:calc(var(--outer-r) * 2 + 54px);
+  height:calc(var(--outer-r) * 2 + 54px);
+  border:1px dashed rgba(32,16,74,.08);
+}
+.orbit-ring-outer{
+  width:calc(var(--outer-r) * 2);
+  height:calc(var(--outer-r) * 2);
+  border:1.5px solid rgba(32,16,74,.13);
+  box-shadow:inset 0 0 24px rgba(120,87,189,.04),0 0 24px rgba(255,115,84,.05);
+}
+.orbit-ring-inner{
+  width:calc(var(--inner-r) * 2);
+  height:calc(var(--inner-r) * 2);
+  border:1.5px solid rgba(255,115,84,.28);
+  box-shadow:inset 0 0 18px rgba(255,115,84,.06);
+}
+
+/* Rotating tracks */
+.orbit-track{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  transform-origin:center center;
+}
+.orbit-track-inner{
+  animation:jm-orbit-cw 38s linear infinite;
+}
+.orbit-track-outer{
+  animation:jm-orbit-ccw 56s linear infinite;
+}
+
+/* Pause smoothly when user explores any planet */
+.solar-system:hover .orbit-track,
+.solar-system:hover .planet-btn{
+  animation-play-state:paused;
+}
+
+/* Position each planet radially along its ring */
+.planet-spoke{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:0;
+  height:0;
+}
+.planet-spoke-inner{
+  transform:rotate(var(--angle)) translateX(var(--inner-r)) rotate(calc(-1 * var(--angle)));
+}
+.planet-spoke-outer{
+  transform:rotate(var(--angle)) translateX(var(--outer-r)) rotate(calc(-1 * var(--angle)));
+}
+
+/* Individual clickable planet emblem (counter-rotates to remain upright) */
+.planet-btn{
+  position:relative;
+  pointer-events:auto;
+  width:var(--planet-sz);
+  height:var(--planet-sz);
+  margin:calc(var(--planet-sz) / -2) 0 0 calc(var(--planet-sz) / -2);
+  border-radius:50%;
+  border:2px solid #fff;
+  background:radial-gradient(circle at 30% 25%,#fff 0%,color-mix(in srgb,var(--accent,#6b47b8),white 86%) 100%);
+  box-shadow:0 10px 26px color-mix(in srgb,var(--accent,#6b47b8),transparent 68%),0 2px 6px rgba(32,16,74,.08);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  padding:0;
+  transition:box-shadow .28s ease,border-color .28s ease;
+}
+.planet-btn svg{position:relative;z-index:2;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.planet-glow{
+  position:absolute;
+  inset:-5px;
+  border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent,#ff7354),transparent 65%) 0%,transparent 70%);
+  opacity:0;
+  transition:opacity .28s ease;
+  pointer-events:none;
+}
+.planet-btn:hover,.planet-btn:focus-visible{
+  border-color:var(--accent,#ff7354);
+  box-shadow:0 16px 34px color-mix(in srgb,var(--accent,#6b47b8),transparent 45%),0 0 0 5px color-mix(in srgb,var(--accent,#ff7354),transparent 80%);
+  z-index:12;
+  outline:none;
+}
+.planet-btn:hover svg,.planet-btn:focus-visible svg{transform:scale(1.16)}
+.planet-btn:hover .planet-glow,.planet-btn:focus-visible .planet-glow{opacity:1}
+
+/* Exact inverse counter-rotation keeping emblems upright */
+.planet-upright-inner{animation:jm-orbit-ccw 38s linear infinite}
+.planet-upright-outer{animation:jm-orbit-cw 56s linear infinite}
+
+/* Hover tooltip */
+.planet-tooltip{
+  position:absolute;
+  bottom:calc(100% + 10px);
+  left:50%;
+  transform:translateX(-50%) translateY(6px);
+  white-space:nowrap;
+  background:#180842;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  box-shadow:0 10px 24px rgba(24,8,66,.26);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+}
+.planet-btn:hover .planet-tooltip,.planet-btn:focus-visible .planet-tooltip{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* Ambient Music Controls */
+.ambient-pill{
+  position:relative;
+  z-index:8;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 18px;
+  border-radius:999px;
+  border:1px solid #e7dff3;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  color:#20104a;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 10px 26px rgba(32,16,74,.08);
+  transition:transform .22s ease,border-color .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease;
+}
+.ambient-pill:hover{
+  transform:translateY(-2px);
+  border-color:#ff7354;
+  box-shadow:0 14px 30px rgba(255,115,84,.18);
+}
+.ambient-pill.is-playing{
+  background:linear-gradient(120deg,#20104a 0%,#4f2785 65%,#ff7354 135%);
+  color:#fff;
+  border-color:transparent;
+  box-shadow:0 14px 30px rgba(32,16,74,.22);
+}
+.ambient-icon{display:inline-flex;align-items:center;justify-content:center}
+.ambient-bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:13px}
+.ambient-bars i{width:2.5px;height:5px;border-radius:3px;background:currentColor;opacity:.65;transition:height .25s ease}
+.ambient-pill.is-playing .ambient-bars i{opacity:1;animation:jm-eq 1.1s ease-in-out infinite}
+.ambient-pill.is-playing .ambient-bars i:nth-child(2){animation-delay:.18s}
+.ambient-pill.is-playing .ambient-bars i:nth-child(3){animation-delay:.36s}
+.ambient-pill.is-playing .ambient-bars i:nth-child(4){animation-delay:.52s}
+
+.music-nav{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid #e7dff3;
+  background:#fff;
+  color:#20104a;
+  cursor:pointer;
+  transition:.2s ease;
+}
+.music-nav:hover{border-color:#ff7354;color:#ff7354}
+.music-nav.active{background:#fff0ea;border-color:#ff7354;color:#e04f35;box-shadow:0 0 0 3px rgba(255,115,84,.16)}
+
+@keyframes jm-orbit-cw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes jm-orbit-ccw{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes jm-breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+@keyframes jm-sun-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes jm-twinkle{0%,100%{opacity:.22;transform:scale(.8)}50%{opacity:.68;transform:scale(1.25)}}
+@keyframes jm-eq{0%,100%{height:4px}50%{height:13px}}
+
+/* Responsive sizing */
+@media(max-width:1080px){
+  .orbit-stage{--inner-r:112px;--outer-r:168px;--planet-sz:50px;--sun-sz:126px;min-height:400px!important}
+  .planet-btn svg{width:30px;height:30px}
+}
+@media(max-width:760px){
+  .orbit-stage{--inner-r:86px;--outer-r:130px;--planet-sz:42px;--sun-sz:98px;min-height:330px!important;gap:14px}
+  .solar-system{width:calc(var(--outer-r) * 2 + var(--planet-sz) + 12px);height:calc(var(--outer-r) * 2 + var(--planet-sz) + 12px)}
+  .logo-sun{border-radius:26px;padding:9px}
+  .planet-btn svg{width:24px;height:24px}
+  .orbit-ring-halo{display:none}
+  .ambient-pill{font-size:12px;padding:8px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .orbit-track,.planet-btn,.solar-halo,.logo-sun,.star,.ambient-bars i{animation:none!important}
+}
