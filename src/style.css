@@ -614,3 +614,21 @@
   .card-info-copy .card-title h3{font-size:15px}
   .card-info-copy p{font-size:11px;line-height:1.6}
 }
+
+
+/* Detail-page profession photos: crisp rectangular framed treatment only */
+.spec-hero-media{
+  border-radius:0!important;
+  padding:10px!important;
+  background:#fff!important;
+  border:1px solid #e8e1ee!important;
+  box-shadow:0 14px 34px rgba(32,16,74,.12)!important;
+  overflow:hidden;
+}
+.spec-hero-media > img{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:0!important;
+  object-fit:cover;
+}
