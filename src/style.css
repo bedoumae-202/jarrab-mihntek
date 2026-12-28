@@ -522,3 +522,95 @@
   .art-emblem-badge svg{width:28px;height:28px}
   [dir="rtl"] .art-emblem-badge{left:auto;right:8px}
 }
+
+
+/* Specialty cards: emblem on a themed header, workplace photo beside the details */
+.card-art-themed{
+  height:154px!important;
+  padding:18px!important;
+  overflow:hidden;
+  isolation:isolate;
+  display:grid!important;
+  place-items:center!important;
+  background:
+    radial-gradient(circle at 18% 18%,color-mix(in srgb,var(--accent),white 68%) 0%,transparent 42%),
+    radial-gradient(circle at 84% 82%,rgba(237,107,91,.14) 0%,transparent 40%),
+    linear-gradient(135deg,color-mix(in srgb,var(--accent),white 91%),#fbf9fd 62%,#fff 100%)!important;
+}
+.card-art-themed::before,
+.card-art-themed::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  border:1px solid color-mix(in srgb,var(--accent),transparent 72%);
+  border-radius:50%;
+  pointer-events:none;
+}
+.card-art-themed::before{width:190px;height:190px;right:-54px;top:-104px}
+.card-art-themed::after{width:130px;height:130px;left:-42px;bottom:-86px}
+.card-art-themed .art-emblem-badge{
+  position:relative!important;
+  inset:auto!important;
+  width:78px!important;
+  height:78px!important;
+  border-radius:23px!important;
+  background:rgba(255,255,255,.94)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 12px 30px color-mix(in srgb,var(--accent),transparent 78%),0 3px 9px rgba(32,16,74,.06)!important;
+}
+.card-art-themed .art-emblem-badge svg{width:48px;height:48px}
+.card-art-themed .art-num{
+  top:13px!important;
+  right:15px!important;
+  bottom:auto!important;
+  z-index:2;
+  color:color-mix(in srgb,var(--accent),#24164b 35%)!important;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(255,255,255,.7);
+  padding:4px 9px;
+  border-radius:30px;
+}
+[dir="rtl"] .card-art-themed .art-num{right:auto!important;left:15px!important}
+.card-body{padding:17px!important}
+.card-info-row{
+  display:grid;
+  grid-template-columns:104px minmax(0,1fr);
+  align-items:start;
+  gap:15px;
+}
+.card-photo-inline{
+  display:block;
+  width:104px;
+  height:128px;
+  object-fit:cover;
+  border-radius:13px;
+  background:#f4f0f7;
+  box-shadow:0 5px 16px rgba(32,16,74,.09);
+}
+.card-info-copy{min-width:0}
+.card-info-copy .card-title{gap:8px}
+.card-info-copy .card-title h3{font-size:17px;line-height:1.45}
+.card-info-copy .card-title svg{flex-shrink:0}
+.card-info-copy p{
+  min-height:0!important;
+  margin:9px 0 8px;
+  font-size:12px;
+  line-height:1.65;
+}
+.card-info-copy .textlink{font-size:12px;padding:3px 0}
+@media(max-width:900px){
+  .card-art-themed{height:140px!important}
+  .card-info-row{grid-template-columns:92px minmax(0,1fr);gap:12px}
+  .card-photo-inline{width:92px;height:120px}
+}
+@media(max-width:650px){
+  .specialty-card{display:block!important;grid-template-columns:none!important}
+  .card-art-themed{height:112px!important;min-height:0!important}
+  .card-art-themed .art-emblem-badge{width:66px!important;height:66px!important;border-radius:20px!important}
+  .card-art-themed .art-emblem-badge svg{width:42px;height:42px}
+  .card-body{padding:13px!important}
+  .card-info-row{grid-template-columns:86px minmax(0,1fr);gap:12px}
+  .card-photo-inline{width:86px;height:112px;border-radius:11px}
+  .card-info-copy .card-title h3{font-size:15px}
+  .card-info-copy p{font-size:11px;line-height:1.6}
+}
