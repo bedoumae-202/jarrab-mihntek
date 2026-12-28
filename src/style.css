@@ -9,3 +9,21 @@
 [dir="rtl"] .chat-fab{left:24px;right:auto}
 [dir="rtl"] .chat-panel{left:24px;right:auto}
 @media(max-width:760px){[dir="rtl"] .chat-fab{left:14px;right:auto}[dir="rtl"] .chat-panel{left:10px;right:auto}}
+
+/* Creative Specialty Emblems & Card Artwork Upgrade */
+.specialty-card{position:relative;border:1px solid #ece6f4;box-shadow:0 8px 26px rgba(32,16,74,.05);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease}
+.specialty-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent,#ff7354),#e8e1f2 55%);box-shadow:0 20px 44px rgba(32,16,74,.12)}
+.card-art{position:relative;height:192px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 22% 18%,color-mix(in srgb,var(--accent),white 78%) 0%,transparent 58%),radial-gradient(circle at 82% 84%,rgba(255,115,84,.16) 0%,transparent 54%),linear-gradient(145deg,#faf7ff 0%,#fff 55%,color-mix(in srgb,var(--accent),white 92%) 100%)}
+.art-orb{position:absolute;border-radius:50%;pointer-events:none;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.art-orb-1{width:130px;height:130px;top:-34px;left:-26px;background:color-mix(in srgb,var(--accent),white 82%);opacity:.7}
+.art-orb-2{width:96px;height:96px;bottom:-28px;right:-18px;background:rgba(255,115,84,.15)}
+.specialty-card:hover .art-orb-1{transform:translate(8px,8px) scale(1.08)}
+.specialty-card:hover .art-orb-2{transform:translate(-6px,-6px) scale(1.1)}
+.art-emblem{position:relative;z-index:2;width:132px;height:132px;border-radius:30px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.95);box-shadow:0 14px 34px color-mix(in srgb,var(--accent),transparent 76%),0 2px 8px rgba(32,16,74,.05);display:flex;align-items:center;justify-content:center;transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s ease}
+.specialty-card:hover .art-emblem{transform:translateY(-4px) rotate(-2deg) scale(1.05);box-shadow:0 20px 40px color-mix(in srgb,var(--accent),transparent 66%)}
+.card-art .art-num{position:absolute;top:14px;right:14px;bottom:auto;z-index:3;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;color:#20104a;background:rgba(255,255,255,.9);border:1px solid rgba(32,16,74,.08);padding:4px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(32,16,74,.06)}
+[dir="rtl"] .card-art .art-num{right:auto;left:14px}
+.detail-symbol{width:196px;height:196px;border-radius:42px;background:radial-gradient(circle at 30% 25%,#fff 0%,color-mix(in srgb,var(--accent),white 84%) 100%);border:2px solid rgba(255,255,255,.95);box-shadow:0 22px 48px color-mix(in srgb,var(--accent),transparent 74%),0 4px 14px rgba(32,16,74,.06);display:flex;align-items:center;justify-content:center}
+.answer-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#f7f4fc;flex-shrink:0}
+.result-symbol{background:color-mix(in srgb,var(--accent,#6b47b8),white 86%)!important;border:1px solid color-mix(in srgb,var(--accent,#6b47b8),white 64%);display:inline-flex;align-items:center;justify-content:center;width:58px!important;height:58px!important;border-radius:16px!important}
+@media(max-width:760px){.art-emblem{width:86px;height:86px;border-radius:22px}.art-emblem svg{width:76px;height:76px}.card-art .art-num{top:8px;right:8px;font-size:10px;padding:2px 6px}[dir="rtl"] .card-art .art-num{right:auto;left:8px}.detail-symbol{width:128px;height:128px;border-radius:28px}.detail-symbol svg{width:104px;height:104px}}

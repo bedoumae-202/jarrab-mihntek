@@ -33,7 +33,7 @@ Set `GEMINI_API_KEY` **only in the server environment**, never in any `VITE_*` v
 
 - The nine initial specialty descriptions are generic informational content, not partner claims.
 - Two exact-name partner onboarding records are in `src/data.ts`; neither is verified, and both lack invented contact/location/photo data.
-- Official package amounts are 1,000 DA / 2,500 DA / 4,500 DA. Student discounts, availability, approval model, commissions, refunds and payment rules remain unconfigured.
+- Official package amounts are 1,000 DA / 2,000 DA / 3,500 DA. Student discounts, availability, approval model, commissions, refunds and payment rules remain unconfigured.
 - No genuine bookings, testimonials, ratings, coordinates, schedules, payments or certificates are seeded.
 - Under-18 consent text is a UI reminder only; a real consent collection/verification and safeguarding workflow must be implemented before serving minors.
 
