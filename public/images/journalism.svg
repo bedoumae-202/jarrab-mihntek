@@ -1,0 +1,56 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="jbg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2f6fb"/>
+      <stop offset="52%" stop-color="#f9f7fc"/>
+      <stop offset="100%" stop-color="#fff2ec"/>
+    </linearGradient>
+    <linearGradient id="slate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4e7699"/>
+      <stop offset="100%" stop-color="#20104a"/>
+    </linearGradient>
+    <linearGradient id="live" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7a59"/>
+      <stop offset="100%" stop-color="#de4d3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#jbg)"/>
+  <circle cx="150" cy="140" r="150" fill="#4e7699" opacity="0.11"/>
+  <circle cx="670" cy="460" r="170" fill="#ff7a59" opacity="0.11"/>
+  <!-- Editorial Newspaper / Digital Feature Layout -->
+  <rect x="270" y="76" width="420" height="444" rx="28" fill="#fff" stroke="#e4e0ef" stroke-width="3"/>
+  <rect x="308" y="114" width="174" height="18" rx="9" fill="url(#slate)"/>
+  <rect x="580" y="109" width="74" height="28" rx="14" fill="url(#live)"/>
+  <circle cx="598" cy="123" r="5" fill="#fff"/>
+  <rect x="610" y="119" width="30" height="8" rx="4" fill="#fff" opacity="0.92"/>
+  <line x1="308" y1="154" x2="652" y2="154" stroke="#ebe7f4" stroke-width="2.5"/>
+  <!-- Hero Photo Block inside Article -->
+  <rect x="308" y="176" width="344" height="148" rx="16" fill="#edf2f9"/>
+  <circle cx="386" cy="228" r="24" fill="#ff7a59" opacity="0.82"/>
+  <path d="M308 324 L424 236 L526 300 L586 254 L652 324 Z" fill="url(#slate)" opacity="0.72"/>
+  <!-- Columns -->
+  <rect x="308" y="350" width="160" height="14" rx="7" fill="#20104a"/>
+  <rect x="308" y="378" width="160" height="9" rx="4.5" fill="#c7cbd8"/>
+  <rect x="308" y="396" width="144" height="9" rx="4.5" fill="#c7cbd8"/>
+  <rect x="308" y="414" width="154" height="9" rx="4.5" fill="#c7cbd8"/>
+  <rect x="308" y="432" width="110" height="9" rx="4.5" fill="#c7cbd8"/>
+  <rect x="492" y="350" width="160" height="14" rx="7" fill="#4e7699"/>
+  <rect x="492" y="378" width="160" height="9" rx="4.5" fill="#c7cbd8"/>
+  <rect x="492" y="396" width="136" height="9" rx="4.5" fill="#c7cbd8"/>
+  <rect x="492" y="414" width="156" height="9" rx="4.5" fill="#c7cbd8"/>
+  <rect x="492" y="432" width="126" height="9" rx="4.5" fill="#c7cbd8"/>
+  <rect x="308" y="468" width="344" height="18" rx="9" fill="#f5f1fa"/>
+  <!-- Broadcast Studio Microphone Left -->
+  <g transform="translate(52 162)">
+    <circle cx="146" cy="146" r="118" fill="#fff" stroke="#e4e0ef" stroke-width="3"/>
+    <path d="M72 96 C48 122 48 172 72 198" stroke="#ff7a59" stroke-width="7" stroke-linecap="round"/>
+    <path d="M220 96 C244 122 244 172 220 198" stroke="#ff7a59" stroke-width="7" stroke-linecap="round"/>
+    <rect x="110" y="64" width="72" height="118" rx="36" fill="url(#slate)"/>
+    <line x1="126" y1="98" x2="166" y2="98" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+    <line x1="126" y1="122" x2="166" y2="122" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+    <line x1="126" y1="146" x2="166" y2="146" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+    <path d="M88 144 C88 184 114 210 146 210 C178 210 204 184 204 144" stroke="#20104a" stroke-width="10" stroke-linecap="round"/>
+    <line x1="146" y1="210" x2="146" y2="250" stroke="#20104a" stroke-width="10" stroke-linecap="round"/>
+    <line x1="106" y1="250" x2="186" y2="250" stroke="#20104a" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

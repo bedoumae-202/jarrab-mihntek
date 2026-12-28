@@ -1,0 +1,58 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff4f7"/>
+      <stop offset="50%" stop-color="#f8f2fc"/>
+      <stop offset="100%" stop-color="#fff2e8"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e35f90"/>
+      <stop offset="100%" stop-color="#b23b69"/>
+    </linearGradient>
+    <linearGradient id="plum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#351972"/>
+      <stop offset="100%" stop-color="#19093d"/>
+    </linearGradient>
+    <linearGradient id="coral2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff835e"/>
+      <stop offset="100%" stop-color="#e6533e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#gbg)"/>
+  <circle cx="150" cy="110" r="150" fill="#e35f90" opacity="0.11"/>
+  <circle cx="680" cy="490" r="180" fill="#351972" opacity="0.08"/>
+  <!-- Color Swatch Fan Left -->
+  <g transform="translate(88 180)">
+    <rect x="0" y="34" width="84" height="236" rx="18" fill="url(#plum)" transform="rotate(-22 42 152)"/>
+    <rect x="34" y="24" width="84" height="236" rx="18" fill="url(#pink)" transform="rotate(-8 76 142)"/>
+    <rect x="66" y="22" width="84" height="236" rx="18" fill="url(#coral2)" transform="rotate(8 108 140)"/>
+    <rect x="78" y="38" width="84" height="218" rx="18" fill="#ffd166" transform="rotate(20 120 147)"/>
+    <circle cx="108" cy="240" r="9" fill="#fff"/>
+  </g>
+  <!-- Creative Tablet / Artboard Center -->
+  <rect x="266" y="92" width="430" height="330" rx="28" fill="url(#plum)"/>
+  <rect x="290" y="116" width="382" height="282" rx="16" fill="#fff"/>
+  <!-- Poster Layout Composition on Canvas -->
+  <circle cx="430" cy="252" r="92" fill="url(#coral2)" opacity="0.92"/>
+  <circle cx="516" cy="216" r="64" fill="url(#pink)" opacity="0.82"/>
+  <path d="M340 356 L474 176 L598 356 Z" fill="#19093d" opacity="0.14"/>
+  <!-- Bezier Curve Overlay -->
+  <path d="M332 318 C396 146 530 340 626 168" stroke="#19093d" stroke-width="5" stroke-linecap="round"/>
+  <line x1="332" y1="318" x2="396" y2="178" stroke="#e35f90" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <line x1="626" y1="168" x2="546" y2="294" stroke="#e35f90" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <circle cx="332" cy="318" r="10" fill="#fff" stroke="#19093d" stroke-width="4"/>
+  <circle cx="626" cy="168" r="10" fill="#fff" stroke="#19093d" stroke-width="4"/>
+  <circle cx="396" cy="178" r="7" fill="#ff835e"/>
+  <circle cx="546" cy="294" r="7" fill="#ff835e"/>
+  <!-- Typography Aa Card Floating -->
+  <rect x="580" y="346" width="152" height="148" rx="26" fill="#fff" stroke="#efe6f4" stroke-width="3"/>
+  <text x="656" y="438" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="68" font-weight="800" fill="#1e0e49">Aa</text>
+  <rect x="614" y="458" width="84" height="8" rx="4" fill="url(#coral2)"/>
+  <!-- Stylus Pen Diagonal -->
+  <g transform="rotate(-34 456 490)">
+    <rect x="260" y="468" width="290" height="24" rx="12" fill="url(#plum)"/>
+    <path d="M550 468 L592 480 L550 492 Z" fill="#fff" stroke="#19093d" stroke-width="3"/>
+    <circle cx="584" cy="480" r="3" fill="#e35f90"/>
+    <rect x="292" y="472" width="110" height="16" rx="8" fill="url(#pink)" opacity="0.8"/>
+  </g>
+</svg>

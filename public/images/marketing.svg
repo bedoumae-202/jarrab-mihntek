@@ -1,0 +1,59 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff5ee"/>
+      <stop offset="55%" stop-color="#fcf8ff"/>
+      <stop offset="100%" stop-color="#f2ecfb"/>
+    </linearGradient>
+    <linearGradient id="org" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8c52"/>
+      <stop offset="100%" stop-color="#e15636"/>
+    </linearGradient>
+    <linearGradient id="prp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#412082"/>
+      <stop offset="100%" stop-color="#1b0a42"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#mbg)"/>
+  <circle cx="650" cy="130" r="160" fill="#ff8c52" opacity="0.12"/>
+  <circle cx="140" cy="480" r="150" fill="#412082" opacity="0.09"/>
+  <!-- Analytics Dashboard Card -->
+  <rect x="210" y="96" width="490" height="330" rx="28" fill="#fff" stroke="#ece5f5" stroke-width="3"/>
+  <circle cx="250" cy="136" r="7" fill="#ff7a59"/>
+  <circle cx="272" cy="136" r="7" fill="#ffd166"/>
+  <circle cx="294" cy="136" r="7" fill="#63d2aa"/>
+  <rect x="330" y="128" width="160" height="16" rx="8" fill="#f2eef8"/>
+  <!-- Growth Bars -->
+  <rect x="260" y="302" width="44" height="84" rx="12" fill="#e9e2f5"/>
+  <rect x="326" y="264" width="44" height="122" rx="12" fill="#d9cef0"/>
+  <rect x="392" y="232" width="44" height="154" rx="12" fill="url(#prp)" opacity="0.88"/>
+  <rect x="458" y="198" width="44" height="188" rx="12" fill="#ff9e6e"/>
+  <rect x="524" y="160" width="44" height="226" rx="12" fill="url(#org)"/>
+  <!-- Rising Trend Arrow -->
+  <path d="M276 280 L348 242 L414 214 L480 176 L552 134" stroke="#1b0a42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M524 134 H554 V164" stroke="#1b0a42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="276" cy="280" r="8" fill="#fff" stroke="#1b0a42" stroke-width="4"/>
+  <circle cx="414" cy="214" r="8" fill="#fff" stroke="#1b0a42" stroke-width="4"/>
+  <circle cx="552" cy="134" r="9" fill="#ff7a59" stroke="#fff" stroke-width="3"/>
+  <!-- Target Rings Top Right -->
+  <circle cx="642" cy="210" r="46" fill="#fff2eb"/>
+  <circle cx="642" cy="210" r="32" fill="#fff" stroke="url(#org)" stroke-width="6"/>
+  <circle cx="642" cy="210" r="14" fill="url(#prp)"/>
+  <!-- Floating Megaphone Left -->
+  <g transform="translate(56 260)">
+    <circle cx="110" cy="110" r="98" fill="#fff" stroke="#efe6f7" stroke-width="3"/>
+    <path d="M48 112 L132 66 C140 62 148 68 148 76 V142 C148 150 140 156 132 152 L48 124 C40 121 40 115 48 112 Z" fill="url(#org)"/>
+    <path d="M68 132 L78 168 C80 175 88 177 94 172 C99 168 100 162 98 156 L88 134" fill="url(#prp)"/>
+    <path d="M162 92 C176 102 176 122 162 132" stroke="url(#prp)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M178 78 C198 94 198 130 178 146" stroke="#ff8c52" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- Social Engagement Pills -->
+  <rect x="404" y="458" width="136" height="58" rx="29" fill="url(#prp)"/>
+  <circle cx="436" cy="487" r="16" fill="#ff7a59"/>
+  <rect x="462" y="479" width="54" height="8" rx="4" fill="#fff"/>
+  <rect x="462" y="492" width="34" height="6" rx="3" fill="#fff" opacity="0.65"/>
+  <rect x="562" y="458" width="138" height="58" rx="29" fill="#fff" stroke="#ece5f5" stroke-width="2.5"/>
+  <circle cx="594" cy="487" r="16" fill="#e9e1f8"/>
+  <rect x="620" y="479" width="56" height="8" rx="4" fill="#1b0a42"/>
+  <rect x="620" y="492" width="36" height="6" rx="3" fill="#9a91aa"/>
+</svg>

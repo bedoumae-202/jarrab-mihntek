@@ -100,14 +100,12 @@ export function LogoOrbit({ specialties, lang, onSelect, musicPlaying, onToggleM
           })}
         </div>
 
-        {/* Center Sun: Exact Official Jarrab Mihntek Logo */}
-        <div className="logo-sun">
-          <img
-            className="solar-logo"
-            src="./jarrab-mihntek-logo.webp"
-            alt="Jarrab Mihntek — جرب مهنتك"
-          />
-        </div>
+        {/* Center Sun: Exact Original Jarrab Mihntek Logo (no white box) */}
+        <img
+          className="hero-logo solar-logo"
+          src="./jarrab-mihntek-logo.webp"
+          alt="Jarrab Mihntek — جرب مهنتك"
+        />
       </div>
 
       {/* Sleek ambient sound toggle beneath the orbital stage */}
