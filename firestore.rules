@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.role == 'admin'; }
+    function isPartner(partnerId) { return signedIn() && request.auth.token.role == 'partner' && request.auth.token.partnerId == partnerId; }
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'student'
+        && request.resource.data.keys().hasOnly(['displayName','email','role','educationalLevel','school','student_academic_specialty','city','createdAt']);
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','educationalLevel','school','student_academic_specialty','city','photoURL']));
+      allow delete: if isAdmin();
+    }
+    match /specialties/{id} { allow read: if resource.data.active == true || isAdmin(); allow write: if isAdmin(); }
+    match /institutions/{id} {
+      allow read: if resource.data.verified == true || isAdmin() || isPartner(id);
+      allow create: if signedIn() && request.auth.token.role == 'partner' && request.resource.data.verified == false;
+      allow update: if isAdmin() || (isPartner(id) && request.resource.data.verified == resource.data.verified);
+      allow delete: if isAdmin();
+    }
+    match /experiences/{id} {
+      allow read: if resource.data.published == true || isAdmin() || isPartner(resource.data.institutionId);
+      allow create: if isAdmin() || (isPartner(request.resource.data.institutionId) && request.resource.data.published == false);
+      allow update: if isAdmin() || (isPartner(resource.data.institutionId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title','summary','learningObjectives','duration','availability','capacity','published']));
+      allow delete: if isAdmin() || isPartner(resource.data.institutionId);
+    }
+    match /bookings/{id} {
+      allow create: if signedIn() && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.booking_experience_specialty_id is string
+        && request.resource.data.status == 'pending';
+      allow read: if signedIn() && (resource.data.studentId == request.auth.uid || isAdmin() || isPartner(resource.data.institutionId));
+      allow update: if isAdmin() || isPartner(resource.data.institutionId);
+      allow delete: if isAdmin() || (signedIn() && resource.data.studentId == request.auth.uid && resource.data.status == 'pending');
+    }
+    match /careerTestResults/{id} { allow create: if signedIn() && request.resource.data.uid == request.auth.uid; allow read, update, delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid); }
+    match /reviews/{id} { allow read: if resource.data.published == true || isAdmin(); allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.bookingId is string; allow update, delete: if isAdmin(); }
+    match /certificates/{id} { allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin()); allow write: if isAdmin(); }
+    match /notifications/{id} { allow read, update: if signedIn() && resource.data.uid == request.auth.uid; allow create: if isAdmin(); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /knowledgeBase/{id} { allow read: if resource.data.published == true; allow write: if isAdmin(); }
+    match /careerTestQuestions/{id} { allow read: if resource.data.active == true || isAdmin(); allow write: if isAdmin(); }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
